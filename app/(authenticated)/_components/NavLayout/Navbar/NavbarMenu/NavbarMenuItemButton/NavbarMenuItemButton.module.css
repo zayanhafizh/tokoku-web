@@ -1,0 +1,15 @@
+.root {
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-md);
+  font-size: var(--mantine-font-size-sm);
+
+  &[data-active] {
+    border-left: 3px solid var(--mantine-primary-color-6);
+    padding-left: calc(var(--mantine-spacing-md) - 2px);
+    margin-left: -1px;
+    font-weight: 500;
+  }
+
+  &:hover {
+    background-color: var(--mantine-color-default-hover);
+  }
+}

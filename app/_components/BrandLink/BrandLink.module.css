@@ -1,0 +1,25 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  color: var(--mantine-color-text);
+  text-decoration: none;
+}
+
+.brand:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 4px;
+  border-radius: var(--mantine-radius-sm);
+}
+
+.logo {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+
+@media (min-width: 62em) {
+  .logo {
+    height: 46px;
+  }
+}

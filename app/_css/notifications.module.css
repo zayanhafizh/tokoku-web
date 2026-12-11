@@ -1,0 +1,5 @@
+.root {
+  &:where([data-position="top-center"]) {
+    top: calc(var(--app-shell-header-height, 0px) + var(--mantine-spacing-xs));
+  }
+}

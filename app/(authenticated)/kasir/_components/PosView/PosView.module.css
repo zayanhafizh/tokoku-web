@@ -1,0 +1,7 @@
+.withMobileBar {
+  --pos-mobile-bar-height: 72px;
+
+  @mixin smaller-than $mantine-breakpoint-md {
+    --sticky-pagination-offset: var(--pos-mobile-bar-height);
+  }
+}

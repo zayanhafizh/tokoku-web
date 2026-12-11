@@ -1,0 +1,10 @@
+.userName {
+  text-align: center;
+  font-weight: 500;
+  margin-top: var(--mantine-spacing-md);
+}
+
+.userEmail {
+  text-align: center;
+  color: var(--mantine-color-dimmed);
+}

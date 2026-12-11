@@ -1,0 +1,41 @@
+.root {
+  position: relative;
+  border-radius: var(--mantine-radius-sm);
+  border-style: solid;
+  border-width: 1px;
+  border-color: transparent;
+}
+
+.root:hover,
+.root:active {
+  background: var(--mantine-color-default-hover);
+  border-color: var(--mantine-color-default-border);
+}
+
+.showOnHover {
+  display: none;
+  background-color: var(--mantine-color-default-hover);
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+}
+
+.showOnHover::after {
+  content: "";
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--mantine-color-default-hover)
+  );
+  position: absolute;
+  right: 100%;
+  top: 0;
+  bottom: 0;
+  width: 50px;
+}
+
+.root:hover .showOnHover,
+.root:active .showOnHover {
+  display: flex;
+}

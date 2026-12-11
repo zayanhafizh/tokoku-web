@@ -1,0 +1,25 @@
+.icon {
+  padding: 4px;
+}
+
+.label {
+  font-size: var(--mantine-font-size-sm);
+
+  &[data-active] {
+    font-weight: 500;
+  }
+}
+
+.chevron {
+  color: var(--mantine-color-gray-6);
+  transition: transform 200ms ease;
+
+  &[data-active] {
+    transform: rotate(90deg);
+  }
+}
+
+.wrapper {
+  margin-left: calc(1.75 * var(--mantine-spacing-md));
+  border-left: 1px solid var(--mantine-color-default-border);
+}

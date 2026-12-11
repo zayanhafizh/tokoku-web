@@ -1,0 +1,8 @@
+.wrapper {
+  height: 100%;
+  padding: 0 var(--mantine-spacing-md);
+}
+
+.left {
+  min-width: 0;
+}

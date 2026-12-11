@@ -1,0 +1,8 @@
+.wrapper {
+  background-color: color-mix(
+    in srgb,
+    var(--mantine-color-body) 70%,
+    transparent
+  );
+  backdrop-filter: blur(2px);
+}
