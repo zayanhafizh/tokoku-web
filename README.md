@@ -10,7 +10,7 @@ Frontend untuk backend [tokoku](../tokoku), aplikasi kasir multi-usaha. Stack da
 
 ## Menjalankan
 
-1. Jalankan backend tokoku lebih dulu (default `http://localhost:3000`), termasuk migrasi dan seeder demo.
+1. Jalankan backend tokoku lebih dulu (default `http://localhost:3001`), termasuk migrasi dan seeder demo.
 2. Siapkan env:
 
    ```bash
@@ -22,7 +22,7 @@ Frontend untuk backend [tokoku](../tokoku), aplikasi kasir multi-usaha. Stack da
 
    ```bash
    npm install
-   npm run dev       # http://localhost:3001
+   npm run dev       # http://localhost:3000
    ```
 
 Akun demo dari seeder backend (password `password123`):
