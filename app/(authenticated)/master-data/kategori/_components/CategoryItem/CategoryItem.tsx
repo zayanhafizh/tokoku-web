@@ -2,11 +2,12 @@
 
 import { Box, Button, Grid, GridCol, Group, Stack, Text, ThemeIcon } from "@mantine/core";
 import { modals } from "@mantine/modals";
-import { IconCategory, IconEdit, IconTrash } from "@tabler/icons-react";
+import { IconCategory, IconEdit, IconListCheck, IconTrash } from "@tabler/icons-react";
 import { useDeleteMutation } from "../../../../../_hooks/query/use-delete-mutation";
 import classes from "../../../../_css/show-hover.module.css";
 import { Category } from "../../../../../_types/tokoku/category.type";
 import CategoryEditModal from "../CategoryEditModal/CategoryEditModal";
+import CategoryProductModal from "../CategoryProductModal/CategoryProductModal";
 
 type Props = {
   item: Category;
@@ -22,6 +23,14 @@ export default function CategoryItem({ item }: Props) {
       title: "Edit Kategori",
       children: <CategoryEditModal item={item} />,
       size: "md",
+    });
+  };
+
+  const openProductModal = () => {
+    modals.open({
+      title: `Atur Produk: ${item.name}`,
+      children: <CategoryProductModal item={item} />,
+      size: "lg",
     });
   };
 
@@ -69,6 +78,9 @@ export default function CategoryItem({ item }: Props) {
       </Grid>
 
       <Group className={classes.showOnHover} p="sm" gap="xs" align="center">
+        <Button leftSection={<IconListCheck size={14} />} size="xs" variant="light" onClick={openProductModal}>
+          Atur produk
+        </Button>
         <Button leftSection={<IconEdit size={14} />} size="xs" variant="light" onClick={openEditModal}>
           Edit
         </Button>
