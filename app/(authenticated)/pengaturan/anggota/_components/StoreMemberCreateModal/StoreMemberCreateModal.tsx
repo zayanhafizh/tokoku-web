@@ -34,7 +34,7 @@ export default function StoreMemberCreateModal({ business, stores, defaultStoreI
 
   const roleQuery = useListQuery({
     service: "role",
-    filter: { page: 1, perPage: 100, businessId: business.id },
+    filter: { page: 1, perPage: 100, businessId: business.id, type: "CUSTOM" },
   });
 
   const mutation = usePostMutation({ service: "store-member" }, {}, [

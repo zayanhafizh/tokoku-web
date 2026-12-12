@@ -1,5 +1,11 @@
-import { BoolFilter, SortOrder, StringFilter, WhereAndOrderByPaginatedQueryString } from "../prisma-query-filter";
-import { BusinessType } from "./enum.type";
+import {
+  BoolFilter,
+  SortOrder,
+  StringFilter,
+  UuidFilter,
+  WhereAndOrderByPaginatedQueryString,
+} from "../prisma-query-filter";
+import { BusinessType, RoleType } from "./enum.type";
 
 export type User = {
   id: string;
@@ -7,7 +13,8 @@ export type User = {
   email: string;
   phone: string | null;
   isActive: boolean;
-  isSuperAdmin: boolean;
+  systemRoleId: string | null;
+  systemRole: { id: string; name: string; type: RoleType } | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -42,10 +49,10 @@ export type UserWhereInput = {
   name?: StringFilter;
   email?: StringFilter;
   isActive?: BoolFilter;
-  isSuperAdmin?: BoolFilter;
+  systemRoleId?: UuidFilter;
 };
 
 export type UserQueryParams = WhereAndOrderByPaginatedQueryString<
   UserWhereInput,
   { name?: SortOrder; email?: SortOrder; createdAt?: SortOrder }
-> & { search?: string };
+> & { search?: string; hasSystemRole?: boolean };

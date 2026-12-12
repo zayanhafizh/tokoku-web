@@ -31,7 +31,7 @@ export default function UserItem({ item, isCurrentUser }: Props) {
   const { listOwnedBusiness, listStoreMember, ...activityCount } = item._count;
   const hasActivity = Object.values(item._count).some((count) => count > 0);
   const hasTransactions = Object.values(activityCount).some((count) => count > 0);
-  const hasRole = item.isSuperAdmin || item.listOwnedBusiness.length > 0 || item.listStoreMember.length > 0;
+  const hasRole = !!item.systemRole || item.listOwnedBusiness.length > 0 || item.listStoreMember.length > 0;
 
   const openEditModal = () => {
     modals.open({
@@ -100,9 +100,9 @@ export default function UserItem({ item, isCurrentUser }: Props) {
               {hasTransactions ? " • punya riwayat transaksi" : ""}
             </Text>
             <Group gap={4} mt={4}>
-              {item.isSuperAdmin && (
+              {item.systemRole && (
                 <Badge size="sm" variant="light" color="violet">
-                  Super Admin
+                  {item.systemRole.name}
                 </Badge>
               )}
               {item.listOwnedBusiness.map((business) => (

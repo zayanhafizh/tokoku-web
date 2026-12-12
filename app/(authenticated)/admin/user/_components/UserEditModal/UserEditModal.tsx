@@ -4,6 +4,7 @@ import { Button, Group, Stack, Switch, TextInput } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { modals } from "@mantine/modals";
 import { usePatchMutation } from "../../../../../_hooks/query/use-patch-mutation";
+import { useSuperAdminRole } from "../../../../../_hooks/use-super-admin-role";
 import { runMutation } from "../../../../../_libs/mutation";
 import { ManagedUser } from "../../../../../_types/tokoku/user.type";
 
@@ -21,6 +22,7 @@ type Props = {
 };
 
 export default function UserEditModal({ item, isCurrentUser }: Props) {
+  const { superAdminRole } = useSuperAdminRole();
   const form = useForm<FormValues>({
     mode: "uncontrolled",
     initialValues: {
@@ -28,7 +30,7 @@ export default function UserEditModal({ item, isCurrentUser }: Props) {
       email: item.email,
       phone: item.phone ?? "",
       isActive: item.isActive,
-      isSuperAdmin: item.isSuperAdmin,
+      isSuperAdmin: item.systemRole?.type === "SUPER_ADMIN",
     },
     validate: {
       name: (v) => (v.trim().length < 1 ? "Nama tidak boleh kosong" : null),
@@ -47,7 +49,9 @@ export default function UserEditModal({ item, isCurrentUser }: Props) {
         name: values.name.trim(),
         email: values.email.trim(),
         phone: values.phone.trim(),
-        ...(isCurrentUser ? {} : { isActive: values.isActive, isSuperAdmin: values.isSuperAdmin }),
+        ...(isCurrentUser
+          ? {}
+          : { isActive: values.isActive, systemRoleId: values.isSuperAdmin ? superAdminRole?.id : null }),
       },
       mutation,
       notifOnSuccess: () => ({ title: "Berhasil", message: `User ${values.name} berhasil diperbarui` }),
@@ -75,7 +79,7 @@ export default function UserEditModal({ item, isCurrentUser }: Props) {
         <Switch
           label="Superadmin"
           description={selfLockedDescription ?? "Bisa mengelola semua user di sistem."}
-          disabled={isCurrentUser}
+          disabled={isCurrentUser || !superAdminRole}
           key={form.key("isSuperAdmin")}
           {...form.getInputProps("isSuperAdmin", { type: "checkbox" })}
         />

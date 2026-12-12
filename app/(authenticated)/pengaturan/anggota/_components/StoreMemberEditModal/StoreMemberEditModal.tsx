@@ -28,7 +28,7 @@ export default function StoreMemberEditModal({ item, businessId }: Props) {
 
   const roleQuery = useListQuery({
     service: "role",
-    filter: { page: 1, perPage: 100, businessId },
+    filter: { page: 1, perPage: 100, businessId, type: "CUSTOM" },
   });
 
   const mutation = usePatchMutation(item.id, { service: "store-member" }, {}, [

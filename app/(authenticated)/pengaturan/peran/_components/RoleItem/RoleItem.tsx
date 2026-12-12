@@ -2,7 +2,7 @@
 
 import { Badge, Box, Button, Grid, GridCol, Group, Stack, Text, ThemeIcon } from "@mantine/core";
 import { modals } from "@mantine/modals";
-import { IconEdit, IconLock, IconShieldLock, IconTrash } from "@tabler/icons-react";
+import { IconEdit, IconEye, IconLock, IconShieldLock, IconTrash, IconUserShield } from "@tabler/icons-react";
 import { useDeleteMutation } from "../../../../../_hooks/query/use-delete-mutation";
 import classes from "../../../../_css/show-hover.module.css";
 import { Role } from "../../../../../_types/tokoku/role.type";
@@ -14,7 +14,16 @@ type Props = {
   showBusiness?: boolean;
 };
 
+function roleSummary(item: Role) {
+  if (item.type === "SUPER_ADMIN") return `Semua akses di seluruh usaha • ${item._count.listSystemUser} user`;
+
+  if (item.type === "OWNER") return "Semua akses di usaha ini • dipegang pemilik usaha";
+
+  return `${item.listPermission.length} izin • ${item._count.listStoreMember} anggota`;
+}
+
 export default function RoleItem({ item, showBusiness }: Props) {
+  const isSystemRole = item.type !== "CUSTOM";
   const deleteMutation = useDeleteMutation(item.id, { service: "role" }, {}, [
     { service: "role", method: "list" },
   ]);
@@ -29,7 +38,7 @@ export default function RoleItem({ item, showBusiness }: Props) {
 
   const openPermissionModal = () => {
     modals.open({
-      title: showBusiness ? `Izin Peran ${item.name} (${item.business.name})` : `Izin Peran ${item.name}`,
+      title: showBusiness && item.business ? `Izin Peran ${item.name} (${item.business.name})` : `Izin Peran ${item.name}`,
       children: <RolePermissionModal item={item} />,
       size: "xl",
     });
@@ -61,8 +70,8 @@ export default function RoleItem({ item, showBusiness }: Props) {
     <Box className={classes.root} p={0}>
       <Grid align="center" p="xs" gap="xs">
         <GridCol span="content" style={{ display: "flex", alignItems: "center" }}>
-          <ThemeIcon size={36} radius="md" variant="light">
-            <IconShieldLock size={18} />
+          <ThemeIcon size={36} radius="md" variant="light" color={item.type === "SUPER_ADMIN" ? "violet" : undefined}>
+            {item.type === "SUPER_ADMIN" ? <IconUserShield size={18} /> : <IconShieldLock size={18} />}
           </ThemeIcon>
         </GridCol>
 
@@ -72,14 +81,19 @@ export default function RoleItem({ item, showBusiness }: Props) {
               <Text size="sm" fw={500} lineClamp={1}>
                 {item.name}
               </Text>
-              {showBusiness && (
+              {isSystemRole && (
+                <Badge size="xs" variant="light" color="violet" leftSection={<IconLock size={10} />}>
+                  Peran sistem
+                </Badge>
+              )}
+              {showBusiness && item.business && (
                 <Badge size="xs" variant="light" color="gray">
                   {item.business.name}
                 </Badge>
               )}
             </Group>
             <Text size="xs" c="dimmed" lineClamp={1}>
-              {item.listPermission.length} izin • {item._count.listStoreMember} anggota
+              {roleSummary(item)}
             </Text>
           </Stack>
         </GridCol>
@@ -87,26 +101,30 @@ export default function RoleItem({ item, showBusiness }: Props) {
 
       <Group className={classes.showOnHover} p="sm" gap="xs" align="center">
         <Button
-          leftSection={<IconLock size={14} />}
+          leftSection={isSystemRole ? <IconEye size={14} /> : <IconLock size={14} />}
           size="xs"
           variant="light"
           onClick={openPermissionModal}
         >
-          Izin
+          {isSystemRole ? "Lihat izin" : "Izin"}
         </Button>
-        <Button leftSection={<IconEdit size={14} />} size="xs" variant="light" onClick={openEditModal}>
-          Edit
-        </Button>
-        <Button
-          leftSection={<IconTrash size={14} />}
-          size="xs"
-          variant="light"
-          color="red"
-          onClick={openDeleteModal}
-          loading={deleteMutation.isPending}
-        >
-          Hapus
-        </Button>
+        {!isSystemRole && (
+          <>
+            <Button leftSection={<IconEdit size={14} />} size="xs" variant="light" onClick={openEditModal}>
+              Edit
+            </Button>
+            <Button
+              leftSection={<IconTrash size={14} />}
+              size="xs"
+              variant="light"
+              color="red"
+              onClick={openDeleteModal}
+              loading={deleteMutation.isPending}
+            >
+              Hapus
+            </Button>
+          </>
+        )}
       </Group>
     </Box>
   );

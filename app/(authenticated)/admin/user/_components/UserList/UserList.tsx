@@ -55,7 +55,7 @@ function UserListContent({ currentUserId }: { currentUserId: string }) {
         perPage: 20,
         ...(debouncedSearch ? { search: debouncedSearch } : {}),
         ...(status ? { isActive: status === "active" } : {}),
-        ...(role ? { isSuperAdmin: role === "superadmin" } : {}),
+        ...(role ? { hasSystemRole: role === "superadmin" } : {}),
       },
     },
     { placeholderData: keepPreviousData },

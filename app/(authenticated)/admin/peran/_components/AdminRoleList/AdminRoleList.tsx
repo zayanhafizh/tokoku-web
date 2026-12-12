@@ -15,7 +15,6 @@ import RequireSuperAdmin from "../../../../_components/RequireSuperAdmin/Require
 import StickyPagination from "../../../../_components/StickyPagination/StickyPagination";
 import RoleCreateModal from "../../../../pengaturan/peran/_components/RoleCreateModal/RoleCreateModal";
 import RoleItem from "../../../../pengaturan/peran/_components/RoleItem/RoleItem";
-import SuperAdminRoleItem from "../SuperAdminRoleItem/SuperAdminRoleItem";
 
 export default function AdminRoleList() {
   return (
@@ -55,8 +54,6 @@ function AdminRoleListContent() {
   );
 
   const items = listQuery.data?.data ?? [];
-  const showSuperAdminRole =
-    !businessId && page === 1 && "super admin".includes(debouncedSearch.trim().toLowerCase());
 
   const openCreateModal = () => {
     modals.open({
@@ -99,9 +96,7 @@ function AdminRoleListContent() {
 
       {listQuery.isLoading && <LoaderDots py="xl" />}
 
-      {showSuperAdminRole && <SuperAdminRoleItem />}
-
-      {!listQuery.isLoading && items.length === 0 && !showSuperAdminRole && (
+      {!listQuery.isLoading && items.length === 0 && (
         <NoData
           withImage
           message="Peran tidak ditemukan"

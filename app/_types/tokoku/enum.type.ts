@@ -6,6 +6,8 @@ export type BusinessType =
   | "ACCOMMODATION"
   | "OTHER";
 
+export type RoleType = "SUPER_ADMIN" | "OWNER" | "CUSTOM";
+
 export type PermissionAction = "MANAGE" | "CREATE" | "READ" | "UPDATE" | "DELETE";
 
 export type PermissionResource =

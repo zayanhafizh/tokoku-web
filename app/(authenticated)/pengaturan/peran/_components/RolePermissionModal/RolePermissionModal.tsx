@@ -1,7 +1,8 @@
 "use client";
 
-import { Button, Group, Stack } from "@mantine/core";
+import { Alert, Button, Group, Stack } from "@mantine/core";
 import { modals } from "@mantine/modals";
+import { IconLock } from "@tabler/icons-react";
 import { useSession } from "next-auth/react";
 import { useState } from "react";
 import { useInvalidateQueries } from "../../../../../_hooks/query/use-invalidate-queries";
@@ -10,6 +11,7 @@ import { showNotification } from "../../../../../_libs/notifications";
 import { getErrorMessage } from "../../../../../_libs/api-error";
 import { Role } from "../../../../../_types/tokoku/role.type";
 import PermissionMatrix, {
+  ALL_PERMISSION_KEYS,
   expandManagePermissions,
   fromPermissionKey,
   toPermissionKey,
@@ -19,7 +21,37 @@ type Props = {
   item: Role;
 };
 
+const SYSTEM_ROLE_DESCRIPTION = {
+  SUPER_ADMIN:
+    "Super Admin memegang semua akses pada seluruh usaha dan cabang, termasuk mengelola user. Peran ini bawaan sistem dan tidak dapat diubah.",
+  OWNER:
+    "Pemilik memegang semua akses pada usaha ini dan seluruh cabangnya. Peran ini dibuat otomatis untuk setiap usaha dan tidak dapat diubah.",
+};
+
 export default function RolePermissionModal({ item }: Props) {
+  if (item.type === "CUSTOM") return <CustomRolePermissionForm item={item} />;
+
+  const permissions =
+    item.type === "SUPER_ADMIN"
+      ? new Set(ALL_PERMISSION_KEYS)
+      : expandManagePermissions(item.listPermission.map((p) => toPermissionKey(p.resource, p.action)));
+
+  return (
+    <Stack>
+      <Alert variant="light" color="violet" icon={<IconLock size={18} />}>
+        {SYSTEM_ROLE_DESCRIPTION[item.type]}
+      </Alert>
+      <PermissionMatrix value={permissions} onChange={() => {}} disabled />
+      <Group justify="flex-end">
+        <Button variant="default" onClick={() => modals.closeAll()}>
+          Tutup
+        </Button>
+      </Group>
+    </Stack>
+  );
+}
+
+function CustomRolePermissionForm({ item }: Props) {
   const { data: session } = useSession();
   const invalidateQueries = useInvalidateQueries();
   const [saving, setSaving] = useState(false);

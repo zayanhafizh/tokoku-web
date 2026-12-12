@@ -8,7 +8,7 @@ export function useCurrentUser() {
 
   return {
     user,
-    isSuperAdmin: user?.isSuperAdmin ?? false,
+    isSuperAdmin: user?.systemRole?.type === "SUPER_ADMIN",
     isLoading: profileQuery.isLoading,
   };
 }

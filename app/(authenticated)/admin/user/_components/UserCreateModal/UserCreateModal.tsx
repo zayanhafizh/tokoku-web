@@ -4,6 +4,7 @@ import { Button, Group, PasswordInput, Stack, Switch, TextInput } from "@mantine
 import { useForm } from "@mantine/form";
 import { modals } from "@mantine/modals";
 import { usePostMutation } from "../../../../../_hooks/query/use-post-mutation";
+import { useSuperAdminRole } from "../../../../../_hooks/use-super-admin-role";
 import { runMutation } from "../../../../../_libs/mutation";
 
 type FormValues = {
@@ -16,6 +17,7 @@ type FormValues = {
 };
 
 export default function UserCreateModal() {
+  const { superAdminRole, isLoading: isSuperAdminRoleLoading } = useSuperAdminRole();
   const form = useForm<FormValues>({
     mode: "uncontrolled",
     initialValues: {
@@ -42,7 +44,7 @@ export default function UserCreateModal() {
         email: values.email.trim(),
         password: values.password,
         isActive: values.isActive,
-        isSuperAdmin: values.isSuperAdmin,
+        systemRoleId: values.isSuperAdmin ? superAdminRole?.id : null,
         ...(values.phone.trim() ? { phone: values.phone.trim() } : {}),
       },
       mutation,
@@ -75,7 +77,12 @@ export default function UserCreateModal() {
         <Switch label="Akun aktif" key={form.key("isActive")} {...form.getInputProps("isActive", { type: "checkbox" })} />
         <Switch
           label="Superadmin"
-          description="Bisa mengelola semua user di sistem."
+          description={
+            superAdminRole || isSuperAdminRoleLoading
+              ? "Bisa mengelola semua user di sistem."
+              : "Peran Super Admin belum ada di database."
+          }
+          disabled={!superAdminRole}
           key={form.key("isSuperAdmin")}
           {...form.getInputProps("isSuperAdmin", { type: "checkbox" })}
         />
