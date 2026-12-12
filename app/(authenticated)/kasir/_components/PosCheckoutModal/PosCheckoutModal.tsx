@@ -149,7 +149,6 @@ export default function PosCheckoutModal({
         items: cart.map((item) => ({
           productId: item.product.id,
           qty: item.qty,
-          ...(item.discount ? { discount: item.discount } : {}),
         })),
         discount,
         tax,

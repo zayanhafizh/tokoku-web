@@ -53,7 +53,7 @@ export default function PosCart({ business, store, cart, onCartChange }: Props) 
     },
   });
 
-  const lineSubtotal = (item: CartItem) => toNumber(item.product.price) * item.qty - item.discount;
+  const lineSubtotal = (item: CartItem) => toNumber(item.product.price) * item.qty;
   const subtotal = cart.reduce((sum, item) => sum + lineSubtotal(item), 0);
   const total = Math.max(subtotal - toNumber(discount) + toNumber(tax), 0);
 
@@ -97,7 +97,7 @@ export default function PosCart({ business, store, cart, onCartChange }: Props) 
     label: customer.phone ? `${customer.name} (${customer.phone})` : customer.name,
   }));
 
-  const canCheckout = cart.length > 0 && !cart.some((item) => lineSubtotal(item) < 0);
+  const canCheckout = cart.length > 0;
   const itemCount = cart.reduce((sum, item) => sum + item.qty, 0);
 
   const payButton = (
@@ -160,7 +160,7 @@ export default function PosCart({ business, store, cart, onCartChange }: Props) 
                       {formatRupiah(lineSubtotal(item))}
                     </Text>
                   </Group>
-                  <Group gap="xs" wrap="nowrap">
+                  <Group gap="xs" wrap="nowrap" justify="space-between">
                     <NumberInput
                       aria-label="Jumlah"
                       size="xs"
@@ -171,14 +171,6 @@ export default function PosCart({ business, store, cart, onCartChange }: Props) 
                       onChange={(value) =>
                         updateItem(item.product.id, { qty: Math.max(toNumber(value), 1) })
                       }
-                    />
-                    <RupiahInput
-                      aria-label="Diskon item"
-                      placeholder="Diskon"
-                      size="xs"
-                      style={{ flex: 1 }}
-                      value={item.discount || ""}
-                      onChange={(value) => updateItem(item.product.id, { discount: toNumber(value) })}
                     />
                     <ActionIcon
                       variant="subtle"

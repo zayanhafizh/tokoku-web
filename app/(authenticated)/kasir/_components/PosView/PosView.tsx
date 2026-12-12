@@ -38,7 +38,7 @@ function PosContent({ business, store }: { business: Business; store: Store }) {
         );
       }
 
-      return [...current, { product, qty: 1, discount: 0 }];
+      return [...current, { product, qty: 1 }];
     });
   };
 
