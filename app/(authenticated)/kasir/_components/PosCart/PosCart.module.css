@@ -8,7 +8,9 @@
   @media (min-width: $mantine-breakpoint-md) {
     position: sticky;
     top: var(--pos-cart-top);
-    max-height: calc(100dvh - var(--pos-cart-top) - var(--mantine-spacing-md));
+    max-height: calc(
+      100dvh - var(--pos-cart-offset, var(--pos-cart-top)) - var(--mantine-spacing-md)
+    );
   }
 }
 

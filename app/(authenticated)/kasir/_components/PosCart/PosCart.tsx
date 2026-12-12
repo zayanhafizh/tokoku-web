@@ -16,7 +16,7 @@ import {
 import { useDebouncedValue } from "@mantine/hooks";
 import { modals } from "@mantine/modals";
 import { IconShoppingCartOff, IconTrash } from "@tabler/icons-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useListQuery } from "../../../../_hooks/query/use-list-query";
 import RupiahInput from "@/app/_components/RupiahInput/RupiahInput";
 import NoData from "@/app/_components/NoData/NoData";
@@ -40,6 +40,7 @@ export default function PosCart({ business, store, cart, onCartChange }: Props) 
   const [discount, setDiscount] = useState<number | string>(0);
   const [tax, setTax] = useState<number | string>(0);
   const [debouncedCustomerSearch] = useDebouncedValue(customerSearch, 300);
+  const cardRef = useViewportFitOffset<HTMLDivElement>();
 
   const customerQuery = useListQuery({
     service: "customer",
@@ -113,7 +114,7 @@ export default function PosCart({ business, store, cart, onCartChange }: Props) 
 
   return (
     <>
-      <Card withBorder className={classes.card}>
+      <Card ref={cardRef} withBorder className={classes.card}>
         <Group justify="space-between" wrap="nowrap">
           <Title order={4}>Keranjang</Title>
           {cart.length > 0 && (
@@ -232,4 +233,37 @@ export default function PosCart({ business, store, cart, onCartChange }: Props) 
       )}
     </>
   );
+}
+
+// Before the sticky card reaches its `top`, it sits lower (below the page title), so its
+// max-height must be based on its real distance from the viewport top or the footer is clipped.
+function useViewportFitOffset<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const top = Math.max(element.getBoundingClientRect().top, 0);
+      element.style.setProperty("--pos-cart-offset", `${top}px`);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
+
+  return ref;
 }
