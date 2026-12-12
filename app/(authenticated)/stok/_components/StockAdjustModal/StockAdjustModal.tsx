@@ -1,9 +1,10 @@
 "use client";
 
-import { Button, Group, NumberInput, SegmentedControl, Stack, Text, TextInput } from "@mantine/core";
+import { Button, Group, NumberInput, Stack, Text, TextInput } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { modals } from "@mantine/modals";
 import { useState } from "react";
+import ToggleButtonGroup from "@/app/_components/ToggleButtonGroup/ToggleButtonGroup";
 import { useCustomMutation } from "../../../../_hooks/query/use-custom-mutation";
 import { runMutation } from "../../../../_libs/mutation";
 import { Stock } from "../../../../_types/tokoku/stock.type";
@@ -73,15 +74,15 @@ export default function StockAdjustModal({ item }: Props) {
   return (
     <form onSubmit={form.onSubmit(handleSubmit)}>
       <Stack>
-        <SegmentedControl
+        <ToggleButtonGroup
           fullWidth
           data={[
             { value: "IN", label: "Masuk" },
             { value: "OUT", label: "Keluar" },
             { value: "ADJUSTMENT", label: "Stock opname" },
           ]}
-          key={form.key("type")}
-          {...form.getInputProps("type")}
+          value={values.type}
+          onChange={(type) => form.setFieldValue("type", type)}
         />
         <NumberInput
           label={QUANTITY_LABEL[values.type]}

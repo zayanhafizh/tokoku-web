@@ -5,7 +5,6 @@ import {
   Button,
   Card,
   Group,
-  SegmentedControl,
   SimpleGrid,
   Stack,
   Text,
@@ -19,6 +18,7 @@ import { useState } from "react";
 import { useListQuery } from "../../../../_hooks/query/use-list-query";
 import LoaderDots from "@/app/_components/LoaderDots/LoaderDots";
 import NoData from "@/app/_components/NoData/NoData";
+import ToggleButtonGroup from "@/app/_components/ToggleButtonGroup/ToggleButtonGroup";
 import StickyPagination from "../../../_components/StickyPagination/StickyPagination";
 import { Business } from "../../../../_types/tokoku/business.type";
 import { Product } from "../../../../_types/tokoku/product.type";
@@ -104,11 +104,11 @@ export default function PosProductGrid({ business, store, onSelect }: Props) {
           style={{ flex: 1 }}
           miw={200}
         />
-        <SegmentedControl
+        <ToggleButtonGroup
           display={showCategories ? "none" : undefined}
           value={type}
           onChange={(value) => {
-            setType(value as "ALL" | ProductType);
+            setType(value);
             setPage(1);
           }}
           data={[

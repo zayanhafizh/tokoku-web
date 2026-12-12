@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Group, SegmentedControl, Stack } from "@mantine/core";
+import { Button, Group, Stack } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import { IconPlus, IconStack2 } from "@tabler/icons-react";
 import { keepPreviousData } from "@tanstack/react-query";
@@ -9,6 +9,7 @@ import { useCustomQuery } from "../../../../_hooks/query/use-custom-query";
 import { useListQuery } from "../../../../_hooks/query/use-list-query";
 import LoaderDots from "@/app/_components/LoaderDots/LoaderDots";
 import NoData from "@/app/_components/NoData/NoData";
+import ToggleButtonGroup from "@/app/_components/ToggleButtonGroup/ToggleButtonGroup";
 import PageTitle from "../../../_components/PageTitle/PageTitle";
 import RequireWorkspace from "../../../_components/RequireWorkspace/RequireWorkspace";
 import StickyPagination from "../../../_components/StickyPagination/StickyPagination";
@@ -76,13 +77,13 @@ function StockListContent({ business, store }: { business: Business; store: Stor
   return (
     <Stack>
       <Group gap="sm" justify="space-between">
-        <SegmentedControl
-          value={view}
-          onChange={(value) => setView(value as "all" | "low")}
+        <ToggleButtonGroup
           data={[
             { value: "all", label: "Semua" },
             { value: "low", label: "Stok menipis" },
           ]}
+          value={view}
+          onChange={setView}
         />
         <Button leftSection={<IconPlus size={16} />} onClick={openCreateModal}>
           Tambah
